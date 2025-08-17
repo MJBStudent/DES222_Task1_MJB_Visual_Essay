@@ -1,0 +1,473 @@
+/* ===== COLOUR PALETTE ===== */
+:root {
+  --white: #FFFFFF;
+  --black: #000000;
+  --colour1: #232323; /* not used */
+  --colour2: #EBEBEB; /* body copy text */
+  --colour3: #84366E; /* purple */
+  --colour4: #191919; /* dark main grey */
+  --colour5: #121212; /* pullout quote black */
+  --colour6: #C5C5C5; /* body copy */
+  --banner-border: 0.06em;
+}
+
+/* The body of the document vertical flexbox */
+body {
+    background-image: url(./images/sensing_empathy_desktop.png);
+    background-size: repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.sensor-box,
+#eye1 {
+  position: relative;
+  width: 100%;
+  height: 100%; /* fills its 32.5em grid row */
+  background-image: url(./images/pulse_flex_box_bck.png);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--banner-border) solid var(--colour3);
+}
+
+/* spooky iris */
+.floating-square {
+  position: absolute;
+  width: 12.5em;
+  height: 12.5em;
+  background: #000;
+  box-shadow: 0 0 28px -6px var(--colour3);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Intro background layer */
+#intro-container {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: var(--colour4);
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* --- Unified banner styling (put near top, after palette) --- */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--colour4);
+  border: var(--banner-border) solid var(--colour3);
+  box-sizing: border-box;
+}
+
+/* Specific heights */
+#header-title.banner { height: 4em; }
+.banner:not(#header-title) { height: 4em; }
+
+/* Optional: consistent subtitle/title inside banners */
+.banner-title,
+.banner-subtitle {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--colour2);
+  text-align: center;
+  width: 100%;
+
+}
+
+
+
+/* Bind ALL grid areas */
+#imgl  { grid-area: imgl; position: relative; z-index: 1; }
+#cpy1  { grid-area: cpy1; position: relative; z-index: 1; }
+#imgr  { grid-area: imgr; position: relative; z-index: 1; }
+#eye1  { grid-area: eye1; }
+#band  { grid-area: band; }
+#sta1  { grid-area: sta1; }
+#sta2  { grid-area: sta2; }
+#sta3  { grid-area: sta3; }
+#ban2  { grid-area: ban2; }
+#cls1  { grid-area: cls1; }
+#cls0  { grid-area: cls0; }
+
+#imgl, #imgr, #cpy1 { 
+  height: 100%; 
+  background-color: #191919;
+}
+
+#cpy1 p { margin: 0; }
+
+/* make element sizing predictable */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* setting to fill */
+.stat-card,
+.text-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* text cards */
+.text-card {
+  background: var(--colour4);
+  color: var(--colour2);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* anchor content to top */
+  gap: .5rem;
+  box-sizing: border-box;
+  border-radius: .12em;
+  width: 100%;
+  height: 100%;      /* fill the grid cell height */
+  max-height: 28em;  /* hard limit per your design */
+}
+.textcard-title {
+  margin: 0 0 .5rem 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.35rem;
+  color: #C5C5C5;
+  font-weight: 300;
+}
+
+.textcard-body {
+  margin: 0;
+  font-family: "Source Sans Pro", Inter, sans-serif;
+  font-size: 1.125rem;
+  color: var(--colour6);
+  line-height: 1.4;
+  flex: 1 1 auto;
+  overflow: auto;
+  
+}
+
+.intro-text {  margin: 0 0 .5rem 0;
+  padding: 0.5em 1.25rem;
+  font-family: "Source Sans Pro", Inter, sans-serif;
+  font-size: 1.125rem;
+  color: var(--colour6);
+  line-height: 1.4;
+
+}
+
+/* #cpy1 {
+  padding: 0.5em 1.25rem;
+  color: var(--colour2);
+  font-family: "Source Sans Pro";
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  letter-spacing: 0.05rem;
+} */
+
+#imgl, #imgr {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#imgl img, #imgr img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+#header-title.banner {
+  border: 0.05em solid var(--colour3);
+  background: var(--colour4);
+}
+
+/* Add drop shadow to main container */
+.main-container {
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.18);
+}
+.stat-card {
+  background: var(--colour5);
+  color: var(--colour2);
+  border-radius: 0.25em;
+  padding: 1.25rem;
+  max-width: none;      /* allow full width of grid cell */
+  margin: 0;             /* don't center them (they live in grid cells) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  box-sizing: border-box;
+  height: 100%;   
+  max-height: 28em; 
+}
+
+/* keep the numeric value and meta from overflowing */
+.stat-card-value {
+  color: #e89a5b;           /* orange tone */
+  font-size: 4.25rem;       /* large numeric */
+  font-weight: 400;
+  font-family: "Anonymous Pro";
+  line-height: 1;
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* center image and caption inside stat card */
+.stat-card-image {
+  width: 70%;
+  outline-color: var(--black);
+  outline-style: solid;
+  outline-width: 0.1em;
+  max-height: 10rem;
+  margin: 0.5rem auto 0.75rem auto;
+  overflow: hidden;
+  display: block;
+  background: var(--colour4);
+  border-radius: 0.08em;
+}
+.stat-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* caption aligned left inside card area, meta tiny and faint at bottom-right */
+.stat-card-caption {
+  font-size: 0.95rem;
+  color: var(--colour2);
+  margin: 0.5rem 0 0;
+}
+.stat-card-meta {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.12);
+  margin-top: auto;
+  align-self: flex-end;
+}
+
+/* cls1 text-panel (left) reuse text-card with top-anchored layout */
+#cls1 {
+  grid-area: cls1;
+}
+#cls1.text-card {
+  padding: 1.75rem;
+  height: 100%;
+  max-height: 28em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+#cls1 .textcard-title { font-size: 1.6rem; letter-spacing: 0.12em; color: #C5C5C5; }
+#cls1 .textcard-body { font-size: 1rem; color: var(--colour2); line-height: 1.5; }
+
+/* cls0 image panel (right) */
+#cls0 {
+  grid-area: cls0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--colour4);
+  padding: 1rem;
+  height: 100%;
+  max-height: 28em;
+  overflow: hidden;
+}
+#cls0 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sensor box (eye1) – give it a visible background so you can see it */
+/* #eye1.sensor-box {
+  background-image: url(./images/pulse_flex_box_bck.png);
+
+  position: relative; /* for absolute children */
+  /* overflow: hidden; hide overflow from children */
+/*}*/
+
+
+#eye1 {
+  background-image: url(./images/pulse_flex_box_bck.png);
+  position: relative;
+  overflow: hidden;
+}
+
+.sensor_pulse_static {
+  position: absolute; /* Ensure it can be layered */
+  z-index: 3; /* Higher than #eye1 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px; /* Adjust size as needed */
+  height: 100px; /* Adjust size as needed */
+  background: url(./images/sensor_pulse_static.png) no-repeat center center;
+  background-size: contain;
+}
+
+#imgl img {
+  width: 7.25rem; /* Mobile width */
+  height: 5.9375rem; /* Mobile height */
+  object-fit: cover;
+  display: block;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+#imgr img {
+  width: 7.25rem; /* Mobile width */
+  height: 5.9375rem; /* Mobile height */
+  object-fit: cover;
+  display: block;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* MOBILE (base) -------------------------------------------------- */
+.main-container {
+  display: grid;
+  background-color: var(--colour5);
+  width: 100%;
+  margin: 0 auto;
+  column-gap: 1em;
+  row-gap: 0.25em;
+  grid-template-areas:
+    "imgl imgl imgr imgr"
+    "cpy1 cpy1 cpy1 cpy1"
+    "eye1 eye1 eye1 eye1"
+    "band band band band"
+    " . . . . "
+    "sta1 sta1 sta1 sta1"
+    "sta2 sta2 sta2 sta2"
+    "sta3 sta3 sta3 sta3"
+    "ban2 ban2 ban2 ban2"
+    "cls1 cls1 cls1 cls1"
+    "cls0 cls0 cls0 cls0";
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: stretch;
+  grid-template-rows:
+      5.94em
+      10.03em
+      22.53em
+      3.5em
+      1em
+      23.38em
+      16.88em
+      27em
+      3em
+      13em
+      14.56em;
+}
+
+/* Mobile image sizing */
+#imgl img, #imgr img {
+  width: 7.25rem;
+  height: 5.9375rem;
+  object-fit: cover;
+  display: block;
+}
+
+/* TABLET (single clean block) ------------------------------------ */
+@media (min-width:50em) {
+  #imgl img, #imgr img {
+    width: 16.75rem;
+    height: 13.6875rem;
+  }
+
+  .main-container {
+    border: 0.05em solid var(--colour3);
+    box-sizing: border-box;
+    max-width: 50em;
+    grid-template-areas:
+      "imgl imgl imgl .    .    imgr imgr imgr"
+      ". cpy1 cpy1 cpy1 cpy1 cpy1 cpy1 ."          
+      "eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1"
+      "band band band band band band band band"
+      ". . . . . . . ."
+      "sta1 sta1 sta1 sta1 sta2 sta2 sta2 sta2"
+      ". . sta3 sta3 sta3 sta3 . ."
+      ". . . . . . . ."
+      "ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2"
+      "cls1 cls1 cls1 cls1 cls0 cls0 cls0 cls0";
+    grid-template-columns: repeat(8,1fr);
+    grid-template-rows:
+      13.69em
+      14em
+      34em
+      4em
+      1em
+      29em
+      29em
+      1em
+      4em
+      30em;
+  }
+}
+
+/* DESKTOP -------------------------------------------------------- */
+@media (min-width:77em) {
+  #imgl img, #imgr img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .main-container {
+    max-width: 77em;
+    grid-template-areas:
+      "imgl imgl imgl cpy1 cpy1 cpy1 cpy1 cpy1 cpy1 imgr imgr imgr"
+      "eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1 eye1"
+      "band band band band band band band band band band band band"
+      ". . . . . . . . . . . ."
+      "sta1 sta1 sta1 sta1 sta2 sta2 sta2 sta2 sta3 sta3 sta3 sta3"
+      "ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2 ban2"
+      ". . . . . . . . . . . ."
+      "cls1 cls1 cls1 cls1 cls1 cls1 cls0 cls0 cls0 cls0 cls0 cls0";
+    grid-template-columns: repeat(12,1fr);
+    grid-template-rows:
+      16em
+      32.5em
+      4em
+      1em
+      28em
+      4em
+      1em
+      26.06em;
+  }
+}
+
+ #header-title {
+  font-size: 1.65em;
+  font-weight: 400;
+
+}
+
+.banner {
+
+  font-size: 1.25em;
+  font-weight: 400;
+  text-align: center;
+  margin: 0; /* removed 1em vertical margin causing gap */
+}
+
+
